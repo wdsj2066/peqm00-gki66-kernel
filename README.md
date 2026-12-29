@@ -15,6 +15,8 @@ PEQM00（MT6877 / oplus6877）的 GKI 6.6 内核 boot 镜像发布，基线 stoc
 | --- | --- | --- | --- |
 | images/boot-peqm00-gki66-rebuild-pure-20261222.img | #15 | 8d87fd209e24c65c6362f4ea8a3b96a6a88a8c6675da505b418f0ec627c899cc | 纯净版 |
 | images/boot-peqm00-gki66-rebuild-lkm-20261222.img | #18 | 1af0e159a65b780035d1457df02d4df41994c1fe6964f1fa0f7bb596f785b5d7 | 纯净版 + KernelSU v3.3.2（LKM） |
+| images/boot-peqm00-gki66-pure-20261229.img | #31 | 7a30461f10d9d42269f23ce320c3b765b0b25cf7ef540024e558231ac1006906 | 纯净版（最新：CS247–CS249 vcu/venc 修复，scrcpy h264 可用） |
+| images/boot-peqm00-gki66-bakasu-20261229.img | #32 | 38a05ceb0ff9fc06b1562dbec6a77e6469989e8fc50ec9b93dcbe9bde5dbdc23 | 纯净版 + BakaSU（原 ReSukiSU）内核 root，配 stock ramdisk |
 
 刷入：
 
@@ -113,6 +115,15 @@ adb reboot
 ## KernelSU
 
 LKM 版带 KernelSU v3.3.2（32767），管理器在 `KernelSU/KernelSU_v3.3.2_32767-release.apk`，装上打开会显示 LKM / 工作中，不会弹 GKI 测试环境提示。
+
+## BakaSU（原 ReSukiSU）
+
+`images/boot-peqm00-gki66-bakasu-20261229.img`（#32）集成 BakaSU（仓库 `Baka-SU/BakaSU`，原 ReSukiSU，源自 SukiSU-Ultra）内核级 root：
+
+- 内核配置 `CONFIG_KSU=y`，默认 Tracepoint Syscall Redirect hook（GKI2，5.10+，arm64）
+- 管理端：`BakaSU/BakaSU_v1.0.0_35341-arm64-v8a-release.apk`（包名 `com.resukisu.resukisu`）
+- 内核级 root，ramdisk 用原厂（非 Magisk 补丁版），刷入即带 root，不需要 Magisk
+- 内核基线 = 纯净版 #31 的全部改动（含 CS247–CS249 vcu/venc 修复）
 
 ## 说明
 
